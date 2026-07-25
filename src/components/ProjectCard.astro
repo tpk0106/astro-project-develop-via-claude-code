@@ -1,0 +1,41 @@
+---
+import type { Project } from '../data/projects';
+
+type Props = Project;
+
+const { name, tagline, description, tech, links } = Astro.props;
+---
+
+<article class="group flex flex-col rounded-lg border border-term-border bg-term-surface p-6 transition-all duration-200 hover:-translate-y-1 hover:border-term-green/60 hover:shadow-[0_0_24px_-6px_var(--color-term-green)]">
+	<div class="mb-3 flex items-center gap-2 text-xs text-term-muted">
+		<span class="text-term-green">#</span>
+		<span>{tagline}</span>
+	</div>
+	<h3 class="mb-2 text-lg font-semibold text-term-text transition-colors group-hover:text-term-green">
+		{name}
+	</h3>
+	<p class="mb-4 text-sm leading-relaxed text-term-muted">{description}</p>
+	<div class="mb-5 flex flex-wrap gap-2">
+		{
+			tech.map((t) => (
+				<span class="rounded border border-term-border bg-term-surface-alt px-2 py-0.5 text-xs text-term-cyan">
+					{t}
+				</span>
+			))
+		}
+	</div>
+	<div class="mt-auto flex flex-wrap gap-4 pt-2 text-sm">
+		{
+			links.map((l) => (
+				<a
+					href={l.url}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="text-term-green transition-colors hover:text-term-cyan"
+				>
+					{l.label} →
+				</a>
+			))
+		}
+	</div>
+</article>

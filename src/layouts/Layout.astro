@@ -3,9 +3,13 @@ import '../styles/global.css';
 
 interface Props {
 	title?: string;
+	description?: string;
 }
 
-const { title = 'Astro' } = Astro.props;
+const {
+	title = 'Thusith Kathaluwage — Full Stack Developer',
+	description = 'Full Stack Developer building web applications across Investment Management, Facilities Asset Management, Horse Racing, IT Consultancy, and more.',
+} = Astro.props;
 ---
 
 <html lang="en">
@@ -15,9 +19,13 @@ const { title = 'Astro' } = Astro.props;
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
 		<title>{title}</title>
 	</head>
-	<body>
+	<body class="min-h-screen bg-term-bg font-mono text-term-text antialiased">
 		<slot />
 	</body>
 </html>

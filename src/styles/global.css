@@ -1,1 +1,62 @@
 @import "tailwindcss";
+
+@theme {
+	--color-term-bg: #0a0e12;
+	--color-term-surface: #0f161c;
+	--color-term-surface-alt: #131b22;
+	--color-term-border: #1f2b32;
+	--color-term-text: #dbe4e2;
+	--color-term-muted: #7c8f8d;
+	--color-term-green: #4ade80;
+	--color-term-green-dim: #2f8f5c;
+	--color-term-cyan: #22d3ee;
+	--color-term-red: #f87171;
+	--color-term-yellow: #facc15;
+}
+
+html {
+	color-scheme: dark;
+}
+
+body {
+	background-color: var(--color-term-bg);
+	background-image: radial-gradient(circle at 1px 1px, rgba(74, 222, 128, 0.06) 1px, transparent 0);
+	background-size: 24px 24px;
+}
+
+::selection {
+	background-color: var(--color-term-green);
+	color: var(--color-term-bg);
+}
+
+::-webkit-scrollbar {
+	width: 10px;
+}
+
+::-webkit-scrollbar-track {
+	background: var(--color-term-bg);
+}
+
+::-webkit-scrollbar-thumb {
+	background: var(--color-term-border);
+	border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: var(--color-term-green-dim);
+}
+
+@keyframes blink {
+	0%,
+	49% {
+		opacity: 1;
+	}
+	50%,
+	100% {
+		opacity: 0;
+	}
+}
+
+.animate-blink {
+	animation: blink 1s steps(1) infinite;
+}
